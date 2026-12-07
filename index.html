@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paul Heroguel</title>
+<meta name="description" content="Portfolio de Paul Heroguel, étudiant en BUT Informatique à l'IUT de Lens, développeur web et Java.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a margin-note document. Each section's title sits in a narrow left gutter
+   (mono index + name), content runs in the wide right column. Header is left-aligned. */
+:root{
+  --paper:#f3f5f2; --surface:#ffffff; --ink:#111a15; --muted:#56635b; --line:#d7ded9;
+  --accent:#1d5a42; --accent-ink:#ffffff; --accent-soft:#e1ede6; --signal:#b8661f;
+  --f-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --f-body:'Instrument Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1311; --surface:#151c18; --ink:#e6ece8; --muted:#97a69d; --line:#26312b;
+  --accent:#7cc9a4; --accent-ink:#0b1410; --accent-soft:#17271f; --signal:#e6a35b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1311; --surface:#151c18; --ink:#e6ece8; --muted:#97a69d; --line:#26312b;
+  --accent:#7cc9a4; --accent-ink:#0b1410; --accent-soft:#17271f; --signal:#e6a35b; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+p{margin:0 0 .85em}
+.page{max-width:1000px;margin:0 auto;padding:0 16px 56px}
+@media (min-width:720px){.page{padding:0 40px 72px}}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.02em;color:var(--muted)}
+
+/* Header: photo + name side by side, contact buttons under */
+.intro{display:grid;gap:22px 32px;grid-template-columns:1fr;padding:clamp(40px,7vw,80px) 0 clamp(36px,5vw,56px);border-bottom:1px solid var(--line)}
+@media (min-width:720px){.intro{grid-template-columns:132px minmax(0,1fr);align-items:center}}
+.intro img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+@media (max-width:719px){.intro img{width:96px;height:96px}}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,1.6rem + 2.8vw,3.4rem);letter-spacing:-.035em;line-height:1;margin:6px 0 12px}
+h1 span{color:var(--accent)}
+.intro .lead{font-size:1.12rem;max-width:56ch;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.94rem;padding:9px 15px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* Sections with left gutter title */
+section{display:grid;gap:14px 40px;grid-template-columns:1fr;padding:clamp(36px,5vw,56px) 0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+@media (min-width:820px){section{grid-template-columns:200px minmax(0,1fr)}
+  section > .side{position:sticky;top:24px;align-self:start}}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.45rem;letter-spacing:-.02em;margin:4px 0 0}
+.side p{color:var(--muted);font-size:.92rem;margin:8px 0 0;max-width:24ch}
+h3{font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;margin:0}
+
+/* Projects as cards */
+.note{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;background:color-mix(in srgb,var(--signal) 10%,transparent);
+  border-radius:10px;padding:10px 14px;margin-bottom:18px;color:var(--ink)}
+.note b{color:var(--signal);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding-top:3px;white-space:nowrap}
+.cards{display:grid;gap:16px}
+.cards + details.more{margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,26px)}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:10px}
+.badge{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;
+  background:color-mix(in srgb,var(--signal) 15%,transparent);color:var(--signal);white-space:nowrap}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px;padding:0;list-style:none}
+.stack li{font-family:var(--f-mono);font-size:.74rem;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.card-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:.94rem}
+.card-links a{text-decoration:none}.card-links a:hover{text-decoration:underline;text-underline-offset:3px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.94rem;width:max-content}
+.card-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:4px 0 16px;background:#0b2a1b}
+.ai{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;border:1px dashed var(--line);border-radius:10px;padding:9px 12px;margin:0 0 14px;color:var(--muted)}
+.ai b{color:var(--accent);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding-top:3px;white-space:nowrap}
+details.more{margin-top:0;border-top:0;padding-top:0}
+details.more > summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary:hover{border-color:var(--ink)}
+details.more > summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details.more[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+details.more .less{display:none}details.more[open] .less{display:inline}details.more[open] .plus{display:none}
+details.more[open] > summary{margin-bottom:16px}
+details.more .cards{animation:unfold .25s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){details.more .cards{animation:none}details.more > summary::after{transition:none}}
+details video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:12px;border-radius:10px;background:#0b2a1b}
+
+/* Skills by level */
+.levels{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:600px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.level h4{margin:0 0 10px;font:600 .95rem var(--f-body);display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.level ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.level li{padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.95rem}
+.subhead{margin:26px 0 8px;font:600 .95rem var(--f-body)}
+.plain{margin:0;color:var(--ink)}
+
+/* Timeline with dates on the left */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:1fr;gap:2px 20px;padding:0 0 18px 18px;position:relative;border-left:2px solid var(--line);margin-left:5px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.job::before{border-color:var(--signal)}
+@media (min-width:600px){.tl li{grid-template-columns:150px minmax(0,1fr)}}
+.tl .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);padding-top:3px}
+.tl h3{font-size:1.08rem}
+.tl .where{color:var(--muted);font-size:.95rem;margin:0}
+
+/* Contact */
+.contact-line{font-family:var(--f-display);font-weight:700;font-size:clamp(1.3rem,1rem + 1.4vw,1.9rem);letter-spacing:-.02em;margin:0 0 6px;overflow-wrap:anywhere}
+.contact-line a{text-decoration:none;color:var(--ink);border-bottom:2px solid var(--accent)}
+footer{padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.170-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.650-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 16 16"><path fill="currentColor" d="M14.8 0H1.2C.54 0 0 .52 0 1.16v13.68C0 15.48.54 16 1.2 16h13.6c.66 0 1.2-.52 1.2-1.16V1.16C16 .52 15.46 0 14.8 0ZM4.75 13.63H2.37V6h2.38v7.63ZM3.56 4.96a1.38 1.38 0 1 1 0-2.76 1.38 1.38 0 0 1 0 2.760Zm10.07 8.67h-2.37V9.92c0-.88-.02-2.02-1.23-2.02-1.23 0-1.42.96-1.42 1.96v3.77H6.24V6h2.27v1.04h.03c.32-.6 1.1-1.23 2.25-1.23 2.4 0 2.84 1.58 2.84 3.64v4.18Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path fill="currentColor" d="M1.5 2.5h13A1.5 1.5 0 0 1 16 4v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12V4a1.5 1.5 0 0 1 1.5-1.5Zm.2 1.5L8 8.2 14.3 4H1.7Zm12.8 1.2L8.4 9.3a.75.75 0 0 1-.8 0L1.5 5.2V12h13V5.2Z"/></symbol>
+</svg>
+
+<div class="page">
+  <header class="intro">
+    <img src="assets/portrait.jpg" alt="Portrait de Paul Heroguel" width="460" height="460">
+    <div>
+      <p class="mono" style="margin:0">BUT Informatique · IUT de Lens · 2025–2028</p>
+      <h1>Paul <span>Heroguel</span></h1>
+      <p class="lead">Développeur web et Java en formation. Je conçois des applications claires et bien structurées, de l’interface jusqu’à la logique métier. Ouvert à un stage ou une alternance.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:heroguelp@gmail.com"><svg><use href="#i-mail"/></svg>M’écrire</a>
+        <a class="btn" href="https://github.com/paul-heroguel" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/paul-heroguel" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="projets">
+      <div class="side"><span class="mono">01</span><h2>Projets</h2><p>En formation et en projet perso.</p></div>
+      <div>
+        <p class="note"><b>À noter</b><span>Les entreprises, les personnes et les données de ces projets sont fictives.</span></p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top"><h3>FractaLens</h3><span class="badge">SAÉ · équipe de 3</span></div>
+            <img class="card-img" src="assets/fractalens-julia.jpg" alt="Spirale de Julia générée avec FractaLens, dégradé bleu et cuivre" width="1200" height="900" loading="lazy">
+            <p>Bibliothèque Java qui génère des images de fractales (Julia, Mandelbrot, Burning Ship, Tricorn…) et des animations GIF de zoom ou de rotation, avec un choix de palettes de couleurs. Utilisable en ligne de commande. Principal contributeur du dépôt : palettes, ligne de commande, tests et qualité du code.</p>
+            <ul class="stack"><li>Java</li><li>Design patterns</li><li>Gradle</li><li>JUnit</li><li>picocli</li><li>SonarQube</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3>SauveTaBouffe</h3><span class="badge">Projet fictif · équipe de 3</span></div>
+            <p>Site d’une entreprise fictive de lutte contre le gaspillage alimentaire : les invendus des commerces sont revendus en paniers à prix réduits. Réservation d’un créneau, paiement simulé, QR code de retrait, historique des commandes et version FR / EN. J’en ai assuré le développement.</p>
+            <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul>
+            <div class="card-links">
+              <a href="https://paul-heroguel.github.io/Sauve_Ta_Bouffe/" target="_blank" rel="noopener">Voir le site ↗</a>
+              <a href="https://github.com/paul-heroguel/Sauve_Ta_Bouffe" target="_blank" rel="noopener">Code source ↗</a>
+            </div>
+            <details>
+              <summary>Démo vidéo</summary>
+              <video controls muted playsinline preload="none" poster="assets/stb-poster.jpg" aria-label="Démonstration vidéo du site SauveTaBouffe">
+                <source src="assets/sauvetabouffe-demo.mp4" type="video/mp4">
+              </video>
+            </details>
+          </article>
+
+        </div>
+        <details class="more">
+          <summary><span class="plus">Voir plus de projets (4)</span><span class="less">Voir moins</span></summary>
+          <div class="cards">
+          <article class="card">
+            <div class="card-top"><h3>Analyse des orientations</h3><span class="badge">Données fictives</span></div>
+            <p>Application Java en console qui analyse les orientations de patients entre médecins, modélisées en graphe orienté pondéré. Recherche de chemin par parcours en largeur, statistiques et détection des médecins isolés, à partir de fichiers CSV.</p>
+            <ul class="stack"><li>Java 21</li><li>POO</li><li>Graphes / BFS</li><li>CSV</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/paul-heroguel/analyse-orientations" target="_blank" rel="noopener">Code source ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3>Gestion de cabinet médical</h3><span class="badge">SAÉ · équipe de 3</span></div>
+            <p>Application JavaFX de gestion d’un cabinet médical : patients, rendez-vous et ordonnances, avec recherche et statistiques. Travail organisé en tickets et en branches Git (feature → dev → main). J’ai réalisé la partie rendez-vous (calcul des prix, vue et tests) et le calcul du prix des ordonnances.</p>
+            <ul class="stack"><li>Java</li><li>JavaFX / FXML</li><li>JUnit</li><li>Mockito</li><li>Log4j2</li><li>Gradle</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3>Tri de photos par visages</h3><span class="badge">Projet perso</span></div>
+            <p>Application web locale : on importe un lot de photos, elle détecte les visages et range automatiquement chaque photo dans un dossier par personne reconnue.</p>
+            <p class="ai"><b>IA</b><span>Développé avec l’aide d’une IA générative comme assistant de code.</span></p>
+            <ul class="stack"><li>Python</li><li>Flask</li><li>face_recognition</li><li>Reconnaissance faciale</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><h3>Blackjack</h3><span class="badge">TP · solo</span></div>
+            <p>Jeu de Blackjack en console contre un croupier : paquet de cartes, valeur des as (1 ou 11), tirage du joueur et règles du croupier. Modélisé en objet avec une classe abstraite de joueur.</p>
+            <ul class="stack"><li>Java</li><li>POO</li><li>Héritage</li></ul>
+          </article>
+        </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="side"><span class="mono">02</span><h2>Compétences</h2><p>Langages classés selon mon aisance actuelle.</p></div>
+      <div>
+        <div class="levels">
+          <div class="level"><h4><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span>À l’aise</h4>
+            <ul><li>Java</li><li>HTML / CSS</li></ul></div>
+          <div class="level"><h4><span class="dots"><i class="on"></i><i class="on"></i><i></i></span>Intermédiaire</h4>
+            <ul><li>JavaScript</li><li>SQL</li></ul></div>
+          <div class="level"><h4><span class="dots"><i class="on"></i><i></i><i></i></span>En progression</h4>
+            <ul><li>PHP</li><li>Python</li></ul></div>
+        </div>
+        <p class="subhead">Outils</p>
+        <p class="plain">Git &amp; GitHub, Eclipse, IntelliJ IDEA, VS Code</p>
+        <p class="subhead">Langues</p>
+        <p class="plain">Français, langue maternelle · Anglais, niveau B2 / C1</p>
+        <p class="subhead">Savoir-être</p>
+        <p class="plain">Travail en équipe, rigueur, organisation, contact client, capacité à tenir un rythme soutenu</p>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <div class="side"><span class="mono">03</span><h2>Parcours</h2><p>Études et emplois à côté.</p></div>
+      <ol class="tl">
+        <li><span class="when">2025 — 2028</span><div><h3>BUT Informatique</h3><p class="where">IUT de Lens, Université d’Artois</p></div></li>
+        <li class="job"><span class="when">depuis sept. 2026</span><div><h3>Employé de mise en rayon</h3><p class="where">E.Leclerc, Douai · CDD</p></div></li>
+        <li class="job"><span class="when">été 2025</span><div><h3>Barman, saison d’été</h3><p class="where">Domaine des Blachas, Vallon-Pont-d’Arc</p></div></li>
+        <li class="job"><span class="when">été 2024</span><div><h3>Barman, saison d’été</h3><p class="where">Domaine des Blachas, Vallon-Pont-d’Arc</p></div></li>
+      </ol>
+    </section>
+
+    <section id="contact">
+      <div class="side"><span class="mono">04</span><h2>Contact</h2><p>Stage, alternance ou simple échange.</p></div>
+      <div>
+        <p class="contact-line"><a href="mailto:heroguelp@gmail.com">heroguelp@gmail.com</a></p>
+        <p class="mono" style="margin:0">Réponse rapide par e-mail ou sur LinkedIn.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="mono">© 2026 Paul Heroguel</span><a class="mono" href="#">Haut de page ↑</a></footer>
+</div>
+
+</body>
+</html>
